@@ -5,7 +5,7 @@
 
 **Empowering human potential through multimodal AI. Clinical-grade diagnostics and real-time vision narration in one seamless ecosystem.**
 
-### 🌐 **[Live Demo](https://sentra-frontend.vercel.app)** | 📊 **[Pitch Deck](./PITCH_DECK.pdf)**
+### 🌐 **[Live Demo](https://sentra-frontend.vercel.app)** | 📊 **https://docs.google.com/presentation/d/1ZWSFp02J0cxdh4MvmCqs04KeQKftlkKi/edit?usp=drive_link&ouid=111596081233446099432&rtpof=true&sd=true**
 
 ---
 

@@ -31,7 +31,12 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess }) => 
       if (isLogin) {
         response = await sentraAPI.login(formData.email, formData.password);
       } else {
-        response = await sentraAPI.register(formData.email, formData.password, formData.name, formData.role);
+        response = await sentraAPI.register({
+          email: formData.email,
+          password: formData.password,
+          name: formData.name,
+          role: formData.role
+        });
       }
 
       if (response.success && response.data) {

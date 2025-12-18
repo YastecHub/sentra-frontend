@@ -1,6 +1,6 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { sentraAPI } from '../services/sentraAPI';
+import { sentraAPI, handleAPIRequest } from '../services/sentraAPI';
 import { ArrowLeft, Volume2, VolumeX, Camera, AlertTriangle, Info, Loader2, Play, Square, Eye, Search, Type } from 'lucide-react';
 
 interface VisionViewProps {
@@ -67,48 +67,52 @@ const VisionView: React.FC<VisionViewProps> = ({ onBack }) => {
       try {
         let analysis;
         
-        if (activeMode === 'ocr') {
-          const ocrResponse = await sentraAPI.readText({
-            imageData,
-            language: 'en'
-          });
-          
-          if (ocrResponse.success && ocrResponse.data) {
-            analysis = {
-              description: ocrResponse.data.extractedText,
-              hazards: [],
-              objects: ['text']
-            };
-            speak(ocrResponse.data.audioNarration || ocrResponse.data.extractedText);
-          }
-        } else {
-          const sceneResponse = await sentraAPI.analyzeScene({
-            imageData,
-            mode: activeMode
-          });
-          
-          if (sceneResponse.success && sceneResponse.data) {
-            analysis = {
-              description: sceneResponse.data.sceneDescription,
-              hazards: sceneResponse.data.safetyAlerts || [],
-              objects: sceneResponse.data.objects.map((obj: any) => obj.name || obj)
-            };
+        const result = await handleAPIRequest(async () => {
+          if (activeMode === 'ocr') {
+            const ocrResponse = await sentraAPI.readText(imageData, 'en');
             
-            let narrative = "";
-            if (analysis.hazards.length > 0) {
-              narrative = `Warning! ${analysis.hazards.join(". ")}. `;
+            if (ocrResponse.success && ocrResponse.data) {
+              return {
+                description: ocrResponse.data.extractedText || 'No text detected',
+                hazards: [],
+                objects: ['text'],
+                narration: ocrResponse.data.audioNarration || ocrResponse.data.extractedText
+              };
             }
-            narrative += analysis.description;
-            speak(sceneResponse.data.narration || narrative);
+          } else {
+            const sceneResponse = await sentraAPI.analyzeScene(imageData, activeMode);
+            
+            if (sceneResponse.success && sceneResponse.data) {
+              const hazards = sceneResponse.data.safetyAlerts || [];
+              const description = sceneResponse.data.sceneDescription || 'Scene analyzed';
+              
+              let narrative = "";
+              if (hazards.length > 0) {
+                narrative = `Warning! ${hazards.join(". ")}. `;
+              }
+              narrative += description;
+              
+              return {
+                description,
+                hazards,
+                objects: (sceneResponse.data.objects || []).map((obj: any) => obj.name || obj),
+                narration: sceneResponse.data.narration || narrative
+              };
+            }
           }
+          throw new Error('Analysis failed');
+        });
+        
+        if (result.success && result.data) {
+          analysis = result.data;
+          speak(result.data.narration);
+        } else {
+          speak(result.error || "Analysis failed. Please try again.");
         }
         
         if (analysis) {
           setLastAnalysis(analysis);
         }
-      } catch (error) {
-        console.error("Analysis Error:", error);
-        speak("Analysis failed. Please try again.");
       } finally {
         setIsAnalyzing(false);
       }

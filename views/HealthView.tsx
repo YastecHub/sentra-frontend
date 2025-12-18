@@ -1,7 +1,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { HealthMessage, DiagnosticReport, StructuredFacts } from '../types';
-import { sentraAPI } from '../services/sentraAPI';
+import { sentraAPI, handleAPIRequest } from '../services/sentraAPI';
 import { Send, Image as ImageIcon, Mic, AlertCircle, CheckCircle2, FileText, ArrowLeft, Loader2, Stethoscope, Activity, User, Clock, Trash2 } from 'lucide-react';
 
 interface HealthViewProps {
@@ -40,24 +40,23 @@ const HealthView: React.FC<HealthViewProps> = ({ onBack }) => {
     setAttachedImages([]);
     setIsLoading(true);
 
-    try {
+    const result = await handleAPIRequest(async () => {
       // First, process voice input to extract symptoms
-      const voiceResponse = await sentraAPI.processVoiceInput({
-        audioText: promptText,
-        patientInfo: { age: 30, sex: 'unknown' } // Default values
-      });
-
+      const voiceResponse = await sentraAPI.processVoiceInput(promptText, { age: 30, sex: 'unknown' });
+      
       if (voiceResponse.success && voiceResponse.data) {
-        const extractedData = voiceResponse.data.structuredData;
+        const extractedData = voiceResponse.data.structuredData || { symptoms: [promptText] };
         
         // Then analyze symptoms
-        const analysisResponse = await sentraAPI.analyzeSymptoms({
-          symptoms: extractedData.symptoms || [promptText],
-          duration: extractedData.duration,
-          severity: extractedData.severity,
-          age: 30,
-          sex: 'unknown'
-        });
+        const analysisResponse = await sentraAPI.analyzeSymptoms(
+          extractedData.symptoms || [promptText],
+          {
+            duration: extractedData.duration,
+            severity: extractedData.severity,
+            age: 30,
+            sex: 'unknown'
+          }
+        );
 
         if (analysisResponse.success && analysisResponse.data) {
           const facts = {
@@ -73,14 +72,14 @@ const HealthView: React.FC<HealthViewProps> = ({ onBack }) => {
           setCurrentFacts(facts);
 
           const report = {
-            differentialDiagnosis: analysisResponse.data.conditions.map((c: any) => ({
-              condition: c.name,
-              probability: c.probability / 100,
-              reasoning: `Confidence: ${c.confidence}%`
+            differentialDiagnosis: (analysisResponse.data.conditions || []).map((c: any) => ({
+              condition: c.name || c.condition,
+              probability: (c.probability || 0) / 100,
+              reasoning: c.reasoning || `Confidence: ${c.confidence || 0}%`
             })),
-            riskLevel: analysisResponse.data.riskLevel.toUpperCase(),
-            suggestedNextSteps: analysisResponse.data.recommendations,
-            clinicianNotes: analysisResponse.data.explanation
+            riskLevel: (analysisResponse.data.riskLevel || 'LOW').toUpperCase(),
+            suggestedNextSteps: analysisResponse.data.recommendations || [],
+            clinicianNotes: analysisResponse.data.explanation || 'Analysis completed'
           };
 
           const assistantMessage: HealthMessage = {
@@ -91,17 +90,21 @@ const HealthView: React.FC<HealthViewProps> = ({ onBack }) => {
             facts: facts
           };
           setMessages(prev => [...prev, assistantMessage]);
+          return report;
         }
       }
-    } catch (error) {
+      throw new Error('Analysis failed');
+    });
+
+    if (!result.success) {
       setMessages(prev => [...prev, {
         role: 'assistant',
-        content: "System error during clinical reasoning. Please retry or consult a physician immediately.",
+        content: result.error || "System error during clinical reasoning. Please retry or consult a physician immediately.",
         type: 'text'
       }]);
-    } finally {
-      setIsLoading(false);
     }
+    
+    setIsLoading(false);
   };
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {

@@ -23,6 +23,11 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 overflow-hidden">
+      {/* Demo Mode Banner */}
+      <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-4 py-2 text-center text-sm font-bold">
+        🏆 TOS HACKATHON 2024 DEMO - Works Offline with Mock Data ✅
+      </div>
+      
       {/* Navigation Header */}
       <header className="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
         <button 

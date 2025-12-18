@@ -21,6 +21,26 @@ const LandingView: React.FC<LandingViewProps> = ({ onSelectView }) => {
         <p className="text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
           Empowering human potential through multimodal AI. Clinical-grade diagnostics and real-time vision narration in one seamless ecosystem.
         </p>
+        <div className="flex items-center justify-center gap-6 mt-8 text-sm text-slate-400">
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+            <span>Demo Ready</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"></div>
+            <span>AI Powered</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-rose-500 rounded-full animate-pulse"></div>
+            <span>Offline Mode</span>
+          </div>
+        </div>
+        
+        {/* Hackathon Badge */}
+        <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-full text-sm font-bold shadow-lg">
+          <span className="text-yellow-300">🏆</span>
+          TOS Innovation Hackathon 2024 - SDG 3 & 10
+        </div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-10 flex-1">
@@ -37,7 +57,7 @@ const LandingView: React.FC<LandingViewProps> = ({ onSelectView }) => {
           
           <h2 className="text-3xl font-black text-slate-900 mb-4">Sentra Health</h2>
           <p className="text-slate-500 text-lg mb-8 flex-1 leading-relaxed">
-            Clinical reasoning engine for complex diagnostics. Upload symptoms, images of wounds, or voice history to receive evidence-based ranking and risk assessment.
+            Clinical reasoning engine for complex diagnostics. Upload symptoms, images of wounds, or voice history to receive evidence-based differential diagnosis ranking and risk assessment.
           </p>
           
           <div className="space-y-3 mb-10">
@@ -69,7 +89,7 @@ const LandingView: React.FC<LandingViewProps> = ({ onSelectView }) => {
           
           <h2 className="text-3xl font-black text-white mb-4">Sentra Vision</h2>
           <p className="text-slate-400 text-lg mb-8 flex-1 leading-relaxed">
-            High-contrast, audio-first scene perception. Designed specifically for the visually impaired to navigate safely with real-time hazard detection.
+            High-contrast, audio-first scene perception. Designed specifically for the visually impaired to navigate safely with real-time hazard detection and OCR text reading.
           </p>
           
           <div className="space-y-3 mb-10">
@@ -94,7 +114,12 @@ const LandingView: React.FC<LandingViewProps> = ({ onSelectView }) => {
       </div>
 
       <footer className="mt-16 py-10 text-center border-t border-slate-100 text-slate-400 text-sm font-medium">
-        SENTRA AI &copy; 2024 • Clinical Intelligence • Universal Accessibility
+        <div className="mb-4">
+          <span className="inline-flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-bold">
+            ✅ HACKATHON READY - Works with Mock Data
+          </span>
+        </div>
+        SENTRA AI &copy; 2024 • TOS Innovation Hackathon • Empowering Human Potential
       </footer>
     </div>
   );

@@ -1,8 +1,11 @@
 {
-  "name": "sentra---multimodal-ai-health-&-vision",
+  "name": "sentra-frontend",
+  "description": "AI-Powered Healthcare & Accessibility Platform - Frontend",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "keywords": ["healthcare", "accessibility", "ai", "vision", "diagnostics"],
+  "author": "Sentra AI",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

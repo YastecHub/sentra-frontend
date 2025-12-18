@@ -5,7 +5,7 @@
 
 **Empowering human potential through multimodal AI. Clinical-grade diagnostics and real-time vision narration in one seamless ecosystem.**
 
-### 🎥 **[Demo Video](https://youtu.be/demo-link)** | 🌐 **[Live Demo](https://sentra-frontend.vercel.app)** | 📊 **[Pitch Deck](./PITCH_DECK.pdf)**
+### 🌐 **[Live Demo](https://sentra-frontend.vercel.app)** | 📊 **[Pitch Deck](./PITCH_DECK.pdf)**
 
 ---
 
@@ -17,7 +17,7 @@ git clone https://github.com/your-username/sentra-frontend.git
 cd sentra-frontend
 npm install
 npm run dev
-# Open http://localhost:5173
+Open http://localhost:5173
 ```
 
 **✅ Works offline with mock data - Perfect for demo!**
@@ -171,22 +171,15 @@ sentra-frontend/
 ## 🏆 **Hackathon Submission Details**
 
 ### **Team Members:**
-- 👨‍💻 **[Your Name]** - Full-Stack Developer & AI Integration
-- 👩‍💻 **[Team Member 2]** - Frontend Developer & UX Design
-- 👨‍💻 **[Team Member 3]** - Backend Developer & API Design
-- 👩‍💻 **[Team Member 4]** - AI/ML Engineer & Data Science
+- 👨‍💻 **Yasir Oyebo Oladimeji** - Full-Stack Developer & AI Integration
+- 👩‍💻 **Adejuwon Emmanuel** - Frontend Developer & UX Design
+- 👨‍💻 **Adeshina Abdur Roqeeb** - Frontend Developer & Rroject Manager
 
 ### **AI Tools Used:**
 - 🤖 **ChatGPT/Claude**: Code generation and debugging
-- 🎨 **Midjourney**: UI/UX design inspiration
 - 📝 **GitHub Copilot**: Code completion and optimization
 - 🔍 **Gemini API**: Multimodal AI capabilities
 
-### **Development Timeline (24 hours):**
-- **Hours 0-6**: Project setup, API design, core architecture
-- **Hours 6-12**: Health module development, AI integration
-- **Hours 12-18**: Vision module, accessibility features
-- **Hours 18-24**: Testing, mock data, documentation, deployment
 
 ## 🎮 **Demo Instructions for Judges**
 
@@ -256,7 +249,7 @@ sentra-frontend/
 ## 📞 **Contact & Next Steps**
 
 ### **Team Contact:**
-- 📧 **Email**: team@sentra.ai
+- 📧 **Email**: 
 - 💼 **LinkedIn**: [Team LinkedIn]
 - 🐙 **GitHub**: [GitHub Repository]
 - 📱 **WhatsApp**: [Team WhatsApp]
@@ -281,8 +274,4 @@ sentra-frontend/
 ---
 
 ### 📚 **Additional Resources:**
-- 📖 **[Complete API Documentation](./API_INTEGRATION.md)**
-- 🎥 **[Demo Video](https://youtu.be/demo-link)**
-- 📊 **[Pitch Deck](./PITCH_DECK.pdf)**
 - 🌐 **[Live Demo](https://sentra-frontend.vercel.app)**
-- 📱 **[Mobile Demo QR Code]**

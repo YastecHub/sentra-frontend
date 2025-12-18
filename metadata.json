@@ -1,0 +1,8 @@
+{
+  "name": "SENTRA - Multimodal AI Health & Vision",
+  "description": "A dual-purpose platform featuring Sentra Health for AI-powered diagnostics and Sentra Vision for real-time accessibility and scene understanding for the visually impaired.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
